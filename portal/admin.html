@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ridgeline Pools — Admin: manage client projects" />
+  <title>Ridgeline Pools — Admin</title>
+  <link rel="stylesheet" href="global.css?v=4" />
+  <link rel="stylesheet" href="admin.css?v=4" />
+</head>
+<body>
+
+  <nav class="admin-nav">
+    <div class="admin-nav__brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Ridgeline Pools <span class="brand-tag">Admin</span></span>
+    </div>
+    <div class="admin-nav__right">
+      <span class="admin-email" id="js-admin-email">…</span>
+      <button class="btn-ghost" id="js-logout-btn" type="button">Log out</button>
+    </div>
+  </nav>
+
+  <main class="admin-layout">
+
+    <!-- Client list -->
+    <aside class="client-panel">
+      <div class="client-panel__head">
+        <h2 class="panel-title">Clients</h2>
+        <span class="client-count" id="js-client-count"></span>
+      </div>
+      <div class="client-list" id="js-client-list">
+        <p class="muted">Loading…</p>
+      </div>
+    </aside>
+
+    <!-- Editor -->
+    <section class="editor-panel">
+
+      <!-- Empty state -->
+      <div class="editor-empty" id="js-editor-empty">
+        <h2>Select a client</h2>
+        <p class="muted">Pick a client on the left to view and edit their project.</p>
+      </div>
+
+      <!-- Editor form (hidden until a client is selected) -->
+      <form class="editor" id="js-editor" hidden>
+
+        <div class="editor__head">
+          <div>
+            <h2 class="editor__client" id="js-editor-client">Client</h2>
+            <p class="muted" id="js-editor-email"></p>
+          </div>
+          <span class="save-state" id="js-save-state"></span>
+        </div>
+
+        <div class="editor__alert" id="js-editor-alert" hidden></div>
+        <div class="editor__alert editor__alert--success" id="js-editor-success" hidden></div>
+
+        <!-- Core fields -->
+        <fieldset class="field-grid">
+          <legend>Project</legend>
+          <label class="field field--wide">
+            <span>Project name</span>
+            <input type="text" id="f-project-name" placeholder="e.g. Hillcrest Backyard Pool — Anderson Residence" />
+          </label>
+          <label class="field">
+            <span>Status</span>
+            <select id="f-status">
+              <option>Not Started</option>
+              <option>In Progress</option>
+              <option>On Hold</option>
+              <option>Complete</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Current phase</span>
+            <input type="text" id="f-phase" placeholder="e.g. Excavation & Gunite" />
+          </label>
+          <label class="field">
+            <span>Est. completion</span>
+            <input type="text" id="f-completion" placeholder="e.g. August 14, 2026" />
+          </label>
+          <label class="field">
+            <span>Project manager</span>
+            <input type="text" id="f-pm" placeholder="e.g. Miguelle F." />
+          </label>
+        </fieldset>
+
+        <!-- Timeline -->
+        <fieldset class="repeater">
+          <legend>Timeline</legend>
+          <div class="rep-list" id="js-timeline-rows"></div>
+          <button type="button" class="btn-add" data-add="timeline">+ Add phase</button>
+        </fieldset>
+
+        <!-- Notes -->
+        <fieldset class="repeater">
+          <legend>Updates / Notes</legend>
+          <div class="rep-list" id="js-notes-rows"></div>
+          <button type="button" class="btn-add" data-add="note">+ Add note</button>
+        </fieldset>
+
+        <!-- Photos -->
+        <fieldset class="repeater">
+          <legend>Photos</legend>
+          <div class="rep-list" id="js-photos-rows"></div>
+          <input type="file" id="js-photo-file" accept="image/*" multiple hidden />
+          <button type="button" class="btn-add" id="js-photo-upload">⬆ Upload photo(s) from your computer</button>
+          <p class="muted hint" id="js-photo-hint" hidden></p>
+        </fieldset>
+
+        <div class="editor__footer">
+          <button type="submit" class="btn-primary" id="js-save-btn">Save changes</button>
+          <button type="button" class="btn-danger" id="js-delete-btn" hidden>Delete project</button>
+        </div>
+
+      </form>
+
+      <!-- Documents & Resources — saved instantly, separate from the project form above -->
+      <section class="docs-panel" id="js-docs-panel" hidden>
+        <h3 class="docs-panel__title">Documents &amp; Resources</h3>
+        <p class="muted">Welcome packages, contracts, care guides, and helpful links. These save instantly — no need to press “Save changes”.</p>
+
+        <div class="docs-list" id="js-docs-list"></div>
+
+        <div class="docs-controls">
+          <input type="file" id="js-doc-file" hidden />
+          <button type="button" class="btn-add" id="js-doc-upload">⬆ Upload a file</button>
+          <button type="button" class="btn-add" id="js-doc-addlink">🔗 Add a link</button>
+          <label class="docs-share">
+            <input type="checkbox" id="js-doc-shared" />
+            Share with <strong>all</strong> clients
+          </label>
+        </div>
+        <p class="muted hint" id="js-doc-hint" hidden></p>
+      </section>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabaseClient.js"></script>
+  <script src="admin.js?v=4"></script>
+</body>
+</html>

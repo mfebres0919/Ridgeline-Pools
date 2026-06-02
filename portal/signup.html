@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ridgeline Pools Client Portal — Create your account" />
+  <title>Ridgeline Pools — Create Account</title>
+  <link rel="stylesheet" href="global.css" />
+  <link rel="stylesheet" href="login.css" />
+  <link rel="stylesheet" href="signup.css" />
+</head>
+<body>
+
+  <div class="login-layout">
+
+    <!-- Left panel — branding over a Ridgeline pool photo -->
+    <aside class="login-brand">
+      <div class="brand-inner">
+        <div class="brand-logo">
+          <span class="brand-logo__mark"></span>
+          <span class="brand-logo__name">Ridgeline Pools</span>
+        </div>
+        <div class="brand-tagline">
+          <p class="brand-tagline__label">Track every</p>
+          <p class="brand-tagline__label">phase of your</p>
+          <p class="brand-tagline__label brand-tagline__label--accent">project.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right panel — signup form -->
+    <main class="login-main">
+      <div class="login-card">
+
+        <header class="login-card__header">
+          <h1 class="login-card__title">Create your account</h1>
+          <p class="login-card__subtitle">Sign up to access your project dashboard</p>
+        </header>
+
+        <!-- Success message (hidden by default) -->
+        <div class="login-alert login-alert--success" id="js-success-msg" role="status" aria-live="polite" hidden>
+          <span class="login-alert__icon">✓</span>
+          <span class="login-alert__text" id="js-success-text">Check your email to confirm your account.</span>
+        </div>
+
+        <!-- Error message (hidden by default) -->
+        <div class="login-alert login-alert--error" id="js-error-msg" role="alert" aria-live="polite" hidden>
+          <span class="login-alert__icon">!</span>
+          <span class="login-alert__text" id="js-error-text">Something went wrong.</span>
+        </div>
+
+        <!-- OAuth Buttons -->
+        <div class="oauth-group oauth-group--top">
+          <button class="btn-oauth" type="button" id="js-google-btn" aria-label="Sign up with Google">
+            <svg class="oauth-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+            </svg>
+            <span>Sign up with Google</span>
+          </button>
+
+          <button class="btn-oauth" type="button" id="js-microsoft-btn" aria-label="Sign up with Microsoft (Outlook)">
+            <svg class="oauth-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#F25022" d="M1 1h10v10H1z"/>
+              <path fill="#00A4EF" d="M13 1h10v10H13z"/>
+              <path fill="#7FBA00" d="M1 13h10v10H1z"/>
+              <path fill="#FFB900" d="M13 13h10v10H13z"/>
+            </svg>
+            <span>Sign up with Microsoft</span>
+          </button>
+        </div>
+
+        <!-- Divider -->
+        <div class="auth-divider" aria-hidden="true">
+          <span class="auth-divider__line"></span>
+          <span class="auth-divider__text">or sign up with email</span>
+          <span class="auth-divider__line"></span>
+        </div>
+
+        <form class="login-form" id="js-signup-form" novalidate>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="first-name">First name</label>
+              <input
+                class="form-input"
+                type="text"
+                id="first-name"
+                name="first_name"
+                autocomplete="given-name"
+                placeholder="Alex"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="last-name">Last name</label>
+              <input
+                class="form-input"
+                type="text"
+                id="last-name"
+                name="last_name"
+                autocomplete="family-name"
+                placeholder="Rivera"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="email">Email address</label>
+            <input
+              class="form-input"
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <div class="form-input-wrap">
+              <input
+                class="form-input"
+                type="password"
+                id="password"
+                name="password"
+                autocomplete="new-password"
+                placeholder="At least 8 characters"
+                required
+              />
+              <button type="button" class="form-input__toggle" id="js-toggle-pw" aria-label="Toggle password visibility">
+                <svg class="icon icon--eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+                <svg class="icon icon--eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="display:none">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                  <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                  <line x1="1" y1="1" x2="23" y2="23"/>
+                </svg>
+              </button>
+            </div>
+            <p class="form-hint" id="js-pw-hint">Must be at least 8 characters.</p>
+          </div>
+
+          <button class="btn-primary" type="submit" id="js-submit-btn">
+            <span class="btn-primary__text">Create account</span>
+            <span class="btn-primary__spinner" aria-hidden="true" hidden></span>
+          </button>
+
+        </form>
+
+        <footer class="login-card__footer">
+          <p class="login-card__footer-text">
+            Already have an account?
+            <a href="login.html" class="login-card__footer-link">Sign in</a>
+          </p>
+          <p class="login-card__footer-text login-card__footer-text--sub">
+            Need help? Contact your project manager.
+          </p>
+        </footer>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabaseClient.js"></script>
+  <script src="signup.js"></script>
+</body>
+</html>
