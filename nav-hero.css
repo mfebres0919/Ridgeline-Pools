@@ -317,9 +317,13 @@
   .nav-cta {
     display: flex;
     align-items: center;
+    gap: 0.75rem;
     flex-shrink: 0;
   }
 }
+
+/* Slightly tighter padding on the nav "Log In" so the two buttons fit comfortably */
+.nav-login { padding-top: 0.7rem; padding-bottom: 0.7rem; }
 
 /* ── Hamburger — shown on mobile only ── */
 .nav-hamburger {
@@ -468,7 +472,8 @@
   flex-direction: column;
   gap: 0.75rem;
 }
-.nav-drawer-cta .btn-primary {
+.nav-drawer-cta .btn-primary,
+.nav-drawer-cta .btn-outline-maroon {
   justify-content: center;
   width: 100%;
 }
