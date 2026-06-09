@@ -109,6 +109,19 @@
   animation: fadeUp 0.5s ease 0.2s forwards;
 }
 
+.login-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-6);
+  transition: color var(--transition-fast);
+}
+.login-back svg { width: 16px; height: 16px; }
+.login-back:hover { color: var(--color-accent); opacity: 1; }
+
 .login-card__header {
   margin-bottom: var(--space-6);
 }
