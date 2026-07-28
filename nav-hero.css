@@ -586,8 +586,9 @@
 @media (min-width: 1024px) {
   .hero-inner {
     flex-direction: row;
-    align-items: flex-end;
-    justify-content: space-between;
+    align-items: center;
+    justify-content: space-around;
+    margin: 0 auto;
     gap: 3rem;
   }
 }
